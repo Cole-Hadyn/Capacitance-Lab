@@ -1,0 +1,112 @@
+\documentclass[11pt]{article}
+
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage{amsmath}
+
+
+\author{Hadyn Cole W.}
+\title{Using a PASCO Variable Capacitor System to Measure the Relationship Between the Separation of the Plates and the Capacitance}
+\date{April 29, 2025}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+The capacitance of a parallel plate capacitor can be calculated with the equation $C=\frac{\varepsilon_0*A}{s}$.
+Where 's' is the separation between the plates, '$\varepsilon_0$' is the permittivity of open air (a constant), and 'A' is the area of one of the plates in $m^2$.
+
+\subsection{Hypothesis}
+Based on the equation above the capacitance sound go down due to the incresed separeation between the plates.
+
+\section{Methodology}
+To determine the relationship between capacitance and plate separation on a parallel plate capacitor a circuit was constructed powered by a sine function generator.
+Incorporated in this circuit was a sine function generator with a frequency of 2kHz, one 100kOhm resistor, a PSACO variable capacitor system; and two multimeters, which collected the measurements.
+The function generator was connected to the capacitor, and the resistor.
+The resistor was then connected to the capacitor.
+One multimeter was connected to both sides of the resistor to measure the voltage flowing through the resistor ($V_R$), while the other multimeter was connected on both sides of the function generator to measure the voltage throughout the circuit ($V_T$). 
+
+The plates of the capacitor started at 1mm separation between them. 
+Measurements were collected each time the circuit was powered on with the sine generator.
+Data was collected over ten trials from 1mm-10mm of separation between the parallel plates of the capacitor.
+Each trial the generator was turned on, the first stable values on the multimeters were collected, then powered the circuit back off.
+
+
+\section{Analysis}
+Once $V_R$ and $V_T$ were measured for each trial the capacitance at each distance could be calculated.
+This required a series of calculations to provide the right variables to use to determine capacitance (C).
+
+After using collected measuremnts to calculate capacitance this can be compared to the theoretical capacitance from the equation $C=\frac{\varepsilon_0*A}{s}$.
+
+
+First, the voltage across the capacitor had to be calulated with the eqation:
+
+\begin{equation}
+V_C = \sqrt{(V_T)^2 - (V_R)^2}
+\label{eqn:voltage_across_capacitor}
+\end{equation}
+The current (I) coming into the capacitor is traveling from the resistor, so we need $I = V_R / R$, and $V_C$, to find the value of the capacitor reactance '$X_C$' with the equation:
+
+\begin{equation}
+X_C = \frac{V_C}{I} = \frac{R\sqrt{(V_T)^2 - (V_R)^2}}{V_R}
+\label{eqn:capacitor_reactance}
+\end{equation}
+From there, the desired value of capacitance (C) could be calculated with:
+
+\begin{equation}
+C = \frac{1}{2 \pi f X_C} = \frac{V_R}{2 \pi f R V_C}
+\label{eqn:capacitance}
+\end{equation}
+
+
+\section{Results}
+Once values of capacitance were determined graphs were constructed to represent the trend due to incresing separation between the plates of the capacitor.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.5\textwidth]{exper_in_physics_lab_1_table_1}
+	\caption{Data table for calculated capacitance over the distance between the plates of the capacitor.}
+	\label{fig:exper_in_physics_lab_1_table_1}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.7\textwidth]{exper_in_physics_lab_1_graph_1}
+	\caption{Graph of the capacitance over the distance between the plates with linear regression line plotted to compare to the data points.}
+	\label{fig:exper_in_physics_lab_1_graph_1}
+\end{figure}
+
+Based on the graph in Figure 2 it is clear that the increase of separation created a expontial decay of the capcaitance of the parallel plate capacitor.
+In order to represent this relationship linearly the capacitance had to be plotted over the inverse of the distance $\frac{1}{s}$ where 's' is the separation of the plates.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.7\textwidth]{exper_in_physics_lab_1_graph_2}
+	\caption{Capacitance plotted over $\frac{1}{s}$ to represent the relationship between the variables linearly}
+	\label{fig:exper_in_physics_lab_1_graph_2}
+\end{figure}
+
+Now that the relationship can be seen linearly it can be compared the the theoretical values for 'C'.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.7\textwidth]{exper_in_physics_lab_1_graph_3}
+	\caption{Theoretical capacitance plotted over $\frac{1}{s}$ to be compared with measured values.}
+	\label{fig:exper_in_physics_lab_1_graph_3}
+\end{figure}
+
+
+
+\section{Conclusions}
+Based on the data above it seems that measured values verify theoretical expectation of the capacitance relationship withplate separation.
+The increase in sepatation between the plates cause the capacitance to lower exponentially, which can be seem in Figure 2.
+
+The capacitance equation, $C=\frac{\varepsilon_0*A}{s}$, shows representation of the capacitance to separation relationship, so calculated 'C' from measured values had to be plotted over $\frac{1}{s}$ (Figure 3). 
+The theoretical values plotted over the same interval show that capacitance lowers at a steady rate as separation increses. 
+Doing the same linear regression to 'C' values for measurements plotted over $\frac{1}{s}$ show that the capacitance does in fact follow this trend.
+This is based on the calculated $R^2$ value ($R^2 = 0.95$) from linear regression, which represents a 95\% accuracy to the regression line.
+
+
+\end{document}
+
